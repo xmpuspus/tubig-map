@@ -91,7 +91,7 @@ please contact me and I will narrow it rather than have the request denied.
 | 3 | Whether the moratorium is binding in practice or routinely excepted. |
 | 4 | Whether the telemetry rule produced any data at all. This is the highest-value item. |
 | 5 | Named-facility permits for the sites already on the map. |
-| 6 | Whether the regulatory asymmetry the map documents shows up in NWRB's own selection criteria. |
+| 6 | Which facilities NWRB named in conservation notices and how it selected them. |
 
 ## After it is filed
 

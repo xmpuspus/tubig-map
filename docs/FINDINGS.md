@@ -29,12 +29,14 @@ usually goes wrong.
    connections (Loudoun County data centers take nearly 10 percent of county
    water as drinking-quality supply).
 
-## The Philippines flips the script
+## Philippine water records
 
-5. The PH conversation is already the reverse of the global one. During the
-   2024 El Nino, the DENR named 13 golf courses in a water-conservation
-   directive. No Philippine regulator has ever named a data center in one.
-   Scrutiny of the PH data center buildout is entirely about power.
+5. NWRB Resolution 003-0109 (2009) addressed golf courses in critical areas.
+   In May 2024, DENR Bulletin No. 4 covered 13 golf courses and 0 data centers.
+   The count describes that bulletin alone. Separately, the VITRO Sta. Rosa
+   expansion certificate requires drainage and a wastewater treatment facility.
+   This project condition provides no measure of withdrawals or compliance.
+   See [the records and their limits](SOURCES.md).
 6. The volume comparison is uncomputable here. The two official golf rates
    conflict by one to two orders of magnitude (NWRB-cited 2010 vs MWSS 2023),
    and exactly 1 of 14 tracked data center sites publishes any water metric

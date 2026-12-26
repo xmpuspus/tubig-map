@@ -16,11 +16,11 @@ Explore the groundwater case study at https://tubig-map.vercel.app
 4-6x once you count the water the same way on both sides, well below the 25-30x
 in the posts, and it is closing fast with the AI buildout.
 
-In the Philippines the conversation runs backwards. Regulators have named golf
-courses in water-conservation directives 13 at a time. They have never named a
-data center. Nobody can compute the actual comparison anyway. The two official
-golf water figures conflict by one to two orders of magnitude, and exactly one
-data center operator in the country has published a water metric.
+The Philippine records here focus on golf. NWRB Resolution 003-0109 (2009)
+addresses golf courses in critical areas. In May 2024, DENR Bulletin No. 4
+covered 13 golf courses and 0 data centers. Those counts apply only to that
+bulletin. The two official golf water figures differ by one to two orders
+of magnitude, so a comparison of total water use remains out of reach.
 
 So this project maps both industries on the restricted ground they share, and
 measures the part that can be measured from orbit.
@@ -55,10 +55,11 @@ adversarial review that produced most of them is in
   and cities. That is far smaller than the five whole provinces, or all of Metro
   Manila, that earlier versions drew. Inside the real areas sit 14 golf courses and 4 of the
   14 data centers, against 45 and 11 when the map drew whole provinces.
-- **1 of 14 tracked data centers publishes any water figure at all.** The DENR
-  has named golf courses in water directives. It has named zero data centers.
-  That gap is not read off any satellite, it is on the public record, and it is
-  the one headline here that does not depend on the imagery.
+- **1 of 14 tracked data centers publishes a water metric.** A regulatory
+  requirement is a different kind of evidence. For example, the
+  [VITRO Sta. Rosa expansion certificate](https://eiais.emb.gov.ph/internal/Secured/Uploads/ECC/0d0cd1da-72b8-4b47-8019-4a9688e8c3cf.pdf#page=5)
+  requires drainage and a wastewater treatment facility. It establishes
+  neither actual withdrawals nor compliance. See [sources](docs/SOURCES.md).
 
 ## July 2026 water shortage
 

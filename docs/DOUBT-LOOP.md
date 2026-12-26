@@ -1,3 +1,8 @@
+> Scope correction to the historical review below: 13 golf courses and 0 data
+> centers refers only to the reported list in DENR Bulletin No. 4 (May 2024).
+> The 2009 golf resolution cannot establish a national comparison. See
+> [SOURCES.md](SOURCES.md) for a separate facility-level wastewater condition.
+
 ## Status: CONVERGED at round 13 (2026-07-20)
 
 An eighth convergence critic, sent hard at the non-satellite claims that now

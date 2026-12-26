@@ -6,10 +6,10 @@ Locked before build to prevent re-questioning. Change only on Xavier's say-so.
    this over map-only on 2026-07-20.
 2. Name: tubig-map (GitHub-clean at lock time; only unrelated small "tubig"
    repos exist). Domain decision deferred.
-3. Framing: measurement and asymmetry, not accusation. The hero is the
-   regulatory asymmetry (golf named 13x by DENR, data centers 0x) plus the
-   shared restricted geography. Volume totals are presented as explicitly
-   uncomputable with today's public data.
+3. Scope clarification: the original 13-to-0 comparison counts facilities
+   covered by DENR Bulletin No. 4 (May 2024) alone. NWRB Resolution 003-0109
+   supplies historical golf policy context. Neither establishes nationwide
+   regulatory coverage. Volume totals remain uncomputable with available data.
    AMENDED 2026-07-20: "shared moratorium geography" meant five whole provinces,
    which no source supported. It now means the areas NWRB actually named in Res.
    001-0904 as quoted by the Supreme Court, with Rizal carried separately as a

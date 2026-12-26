@@ -98,11 +98,9 @@ def main():
         if d["properties"].get("water_disclosure") and "WUE" in str(d["properties"]["water_disclosure"])
     )
     claim("dc_disclosures", s["dc_disclosures"], wue)
-    # directive facts, pinned. 13 golf courses (GMA News 2024-05-07), zero data
-    # centers ever named (docs/SOURCES.md). If either constant is edited in
-    # build_summary this fails.
-    claim("denr_named_golf (GMA 2024)", s["denr_named_golf"], 13)
-    claim("denr_named_dc (never named)", s["denr_named_dc"], 0)
+    # Counts on the reported May 2024 DENR Bulletin No. 4 list only.
+    claim("denr_named_golf (Bulletin No. 4)", s["denr_named_golf"], 13)
+    claim("denr_named_dc (Bulletin No. 4)", s["denr_named_dc"], 0)
 
     print("\n--- geography ---")
     inside_named = [i for i, a in area.items() if a and stat.get(i) == "designated" and i not in nested]
