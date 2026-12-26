@@ -4,24 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TUBIG-MAP: who competes for Metro Manila's groundwater</title>
-<meta name="description" content="Philippine golf courses and data centers over the groundwater NWRB designated critical. Five satellite designs failed their control season and two population findings were withdrawn; what is left is the failure catalogue and one frame-dependent contrast.">
+<meta name="description" content="A Philippine groundwater case study comparing Feb-Apr 2024 and Feb-Apr 2026 satellite greenness. Course-level irrigation remains unknown.">
 <link rel="canonical" href="https://tubig-map.vercel.app/">
 <meta name="theme-color" content="#f9f9f7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="TUBIG-MAP">
 <meta property="og:title" content="Who competes for Metro Manila's groundwater">
-<meta property="og:description" content="Regulators named 13 golf courses in a water directive and zero data centers. The satellite measurement built to go with that failed five ways, and this map publishes the failures.">
+<meta property="og:description" content="Philippine golf courses, data centers and groundwater restrictions. Satellite greenness cannot establish water use.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tubig-map.vercel.app/">
-<meta property="og:image" content="https://tubig-map.vercel.app/og-card.png?v=20260720c">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Map of Philippine golf courses and data centers over the areas where NWRB restricts deep wells">
+<meta property="og:image" content="https://tubig-map.vercel.app/favicon.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:alt" content="Tubig Map water drop">
 <meta property="og:locale" content="en_PH">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Who competes for Metro Manila's groundwater">
-<meta name="twitter:description" content="Regulators named 13 golf courses in a water directive and zero data centers. The satellite measurement built to go with that failed five ways.">
-<meta name="twitter:image" content="https://tubig-map.vercel.app/og-card.png?v=20260720c">
+<meta name="twitter:description" content="Philippine golf courses, data centers and groundwater restrictions. Satellite greenness cannot establish water use.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
@@ -154,9 +152,9 @@ a{color:var(--pos)}
 <header>
   <p class="kicker">tubig = water &middot; an open measurement, not an accusation</p>
   <h1>Who competes for Metro Manila's groundwater</h1>
-  <p class="lede">Philippine golf courses and data centers, mapped over the groundwater
-  NWRB designated critical in 2004. The satellite measurement meant to rank courses by irrigation
-  failed its control season, five designs over. What survived is below, with the failure.</p>
+  <p class="lede">This groundwater case study maps Philippine golf courses and data centers over the areas
+  NWRB designated critical in 2004. Satellite images show how green each course was.
+  They cannot establish how much water it used.</p>
   <div class="hero-stat" id="hero"></div>
 </header>
 
@@ -171,7 +169,7 @@ a{color:var(--pos)}
     <label><input type="checkbox" id="tg-mor" checked> NWRB critical groundwater areas</label>
   </details>
   <div class="panel" id="legend">
-    <b style="font-size:12px">How green the course itself is, normal dry seasons (NDVI)</b>
+    <b style="font-size:12px">Course greenness, Feb-Apr 2019-2023 pooled (NDVI)</b>
     <div class="ramp"></div>
     <div class="ramp-labels"><span id="ramp-lo"></span><span>0</span><span id="ramp-hi"></span></div>
     <details id="legend-keys" open>
@@ -187,20 +185,16 @@ a{color:var(--pos)}
 
 <section>
   <div class="now">
-    <h2>Why this is live right now</h2>
-    <p><b>Angat Dam, which supplies about 90 percent of Metro Manila's raw water, is at its
-    lowest recorded level.</b> It fell to 152.85 m, which is 7.15 m below the 160 m critical
-    level and 27.15 m below the 180 m minimum operating level. The NWRB cut the MWSS water
-    allocation from 48 to 46 cubic meters per second for July 16 to 30, 2026. PAGASA has raised
-    an El Nino Alert, with a 79 percent chance of El Nino developing over June to August 2026 and
-    persisting into early 2027, which puts the Feb-Apr 2027 dry season at risk.</p>
-    <p><b>The satellite measurement on this page is not a picture of that crisis.</b> The imagery
-    windows are Feb-Apr 2024 (the last El Nino) and Feb-Apr 2026 (a normal season, after La Nina
-    ended on 9 March 2026). They show how this competition behaved the last time water got
-    scarce, which is why they matter as the next dry season approaches. They do not show July
-    2026.</p>
-    <p class="src">Angat level and allocation cut: Philstar and BusinessWorld, July 2026. ENSO
-    status: PAGASA advisories and NOAA CPC, July 2026. Full links in docs/SOURCES.md.</p>
+    <h2>Angat Dam in July 2026</h2>
+    <p>The map compares satellite imagery from Feb-Apr 2024 and Feb-Apr 2026.
+    Neither window covers the July water shortage. The images show vegetation
+    greenness, not groundwater use or reservoir levels.</p>
+    <p>On July 19, 2026, Angat Dam’s water level was 152.85 m. The NWRB reduced
+    the MWSS water allocation from 48 to 46 cubic meters per second for
+    July 16 to 30, 2026.</p>
+    <p class="src"><a href="https://www.philstar.com/nation/2026/07/20/2543243/mwss-water-allocation-reduced-anew">Philstar report, July 20, 2026</a>.
+    For updates, see PAGASA’s <a href="https://www.pagasa.dost.gov.ph/flood">dam levels</a>
+    and <a href="https://www.pagasa.dost.gov.ph/climate/el-nino-la-nina/advisories">El Niño and La Niña advisories</a>.</p>
   </div>
 </section>
 
@@ -209,7 +203,7 @@ a{color:var(--pos)}
   <div class="cards">
     <div class="card">
       <h3>The regulatory asymmetry: <span data-n="denr_named_golf"></span> versus <span data-n="denr_named_dc"></span></h3>
-      <p>The single-sector scrutiny goes back further than the 2024 drought. In 2009 the NWRB
+      <p>The regulatory history predates 2024. In 2009 the NWRB
       passed Resolution 003-0109, "Policy Recommendation for Golf Courses in Critical Areas": a
       per-hectare monthly water allocation for turfgrass, mandatory deep-well metering with
       quarterly extraction reports, a bar on new golf deep-well permits, and closure of wells that
@@ -251,12 +245,12 @@ a{color:var(--pos)}
       <h3>The satellite measurement</h3>
       <p>For each of the <span data-n="golf_measured"></span> mapped golf courses, Sentinel-2
       imagery compares greenness inside the course against a 300-meter ring around it, across
-      three windows: 2019-2023 pooled, the 2024 El Nino, and ENSO-neutral 2026. The drought
+      three Feb-Apr windows: 2019-2023 pooled, 2024 and 2026. The 2024
       median rests on about <span data-n="obs_elnino_median"></span> cloud-free observations per
       pixel against <span data-n="obs_base_median"></span> for the pooled baseline, and
       <span data-n="obs_under_10"></span> courses have fewer than ten.</p>
-      <p>That thin single-season sampling is why the per-course drought signal does not survive
-      its control. This measures greenness, not liters, and carries no accusation.</p>
+      <p>The change in the course-minus-ring gap depends on both landscapes.
+      A course can lose greenness and still gain relative to its ring.</p>
       <p class="src">Method: NDVI medians, Cloud Score+ mask, Feb-Apr windows, per-course
       observation counts in data/ndvi_quality.csv.</p>
     </div>
@@ -273,11 +267,11 @@ a{color:var(--pos)}
       <figcaption><b>1. Greener than comparable grass, by an amount the frame decides.</b>
       Three ways of drawing a grass control, same question.</figcaption>
       <div id="ch-frames"></div>
-      <p class="src"><b>And it is barely seasonal.</b> Measured again over Aug-Oct, the monsoon,
+      <p class="src"><b>Seasonal comparison.</b> Measured again over Aug-Oct, the monsoon,
       the same contrast is <span data-n="wet_gap"></span> against
       <span data-n="dry_gap"></span> in the dry season, so
-      <span data-n="wet_share"></span> percent of it survives into a season when nobody waters
-      turf. The difference between the seasons is not significant (cluster p =
+      <span data-n="wet_share"></span> percent of the dry-season gap remains in Aug-Oct.
+      The difference between seasons is not significant (cluster p =
       <span data-n="wet_minus_dry_p"></span>). pipeline/wet_season.py, analysis/season_test.py</p>
       <p class="src">Positive in every frame, but the pixel frame and the parcel frame differ by
       more than the pixel frame's own robustness sweep, and excluding cemeteries the parcel result
@@ -289,7 +283,7 @@ a{color:var(--pos)}
     </figure>
 
     <figure class="fig" style="border-color:var(--flag);border-left:4px solid var(--flag)">
-      <figcaption><b>2. Why every earlier finding had to be withdrawn.</b>
+      <figcaption><b>2. The ring has different land cover.</b>
       Land cover inside the courses against the 300 m control ring.</figcaption>
       <div id="ch-landcover"></div>
       <p class="src">Comparing 61% grass against 52% tree and 23% roofs measures land cover, not
@@ -307,12 +301,15 @@ a{color:var(--pos)}
     </figure>
 
     <figure class="fig">
-      <figcaption><b>4. Five designs, none detects drought irrigation per course.</b>
-      Each fires about as often with no drought as with one, including the matched
-      control.</figcaption>
+      <figcaption><b>4. How often did courses cross each threshold?</b>
+      For NDVI, 20.3% crossed the cutoff in Feb-Apr 2024 and 29.0% in Feb-Apr 2026.
+      These shares describe imagery, without verified local drought or irrigation records.</figcaption>
       <div id="ch-instruments"></div>
-      <p class="src">Control season: ENSO-neutral Feb-Apr 2026. Four physical channels; the
-      trajectory correlates +0.03 with the seasonal median, so it fails independently.
+      <p>PAGASA announced the <a href="https://www.pagasa.dost.gov.ph/press-release/201">end of La Niña on March 9, 2026</a>.
+      Its <a href="https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/climate/monthlyclimateassessment/MCAO_ENAlert_05072026_OS.pdf#page=1">April assessment</a>
+      reported meteorological drought in 15 Luzon provinces despite ENSO-neutral conditions
+      in the tropical Pacific. Neither report establishes conditions at a particular course.</p>
+      <p class="src">The trajectory correlates +0.03 with the seasonal median.
       analysis/index_shootout.py, analysis/subseasonal_test.py</p>
     </figure>
   </div>
@@ -321,7 +318,7 @@ a{color:var(--pos)}
     <div class="card">
       <h3>The DENR-named courses, mostly explained</h3>
       <span class="big" id="i-denr"></span>
-      <p>In normal seasons the named courses stand out against their surroundings by
+      <p>In the pooled baseline the named courses stand out against their surroundings by
       <span data-n="denr_gap_raw"></span> more than every other course (cluster p = 0.005, the
       largest effect measured here). Enter the ring's built-up fraction and that falls to
       <span data-n="denr_gap_adjusted"></span>: two thirds of it was the fact that those courses
@@ -332,17 +329,16 @@ a{color:var(--pos)}
       <h3>The thermal result, and why it does not rescue anything</h3>
       <p>Landsat surface temperature moved <span data-n="lst_shift"></span> K against the same
       2026 comparator (cluster p = 0.022), courses running hotter relative to their surroundings
-      in the drought. It was published as independent corroboration. It is differenced against
+      in 2024. It was published as independent corroboration. It is differenced against
       the same ring, so it inherits the same confound: roofs heat differently from grass. Measured
       from the pooled baseline instead, the move is 0.114 K and not significant (cluster p = 0.35).
       Kept here rather than deleted, because it was on this page and readers saw it.</p>
     </div>
     <div class="card">
       <h3>What is left standing</h3>
-      <p>One satellite result, and even it is mostly not about water: golf turf is greener than
-      nearby grassland, but that gap is nearly as large in the monsoon as in the dry season, so it
-      is about how a course is managed, not what is poured on it. The load-bearing claim needs no
-      satellite: the regulatory asymmetry. <span data-n="denr_named_golf"></span> golf courses named in a
+      <p>The average greenness gap with nearby grassland appears in both seasons.
+      We cannot separate watering from mowing, species choice or other management.
+      The public record shows a regulatory difference. <span data-n="denr_named_golf"></span> golf courses were named in a
       Philippine water directive against <span data-n="denr_named_dc"></span> data centers. Public
       record, no satellite involved. And the volume comparison remains uncomputable: the two
       official golf rates differ by two orders of magnitude and
@@ -351,10 +347,9 @@ a{color:var(--pos)}
     </div>
     <div class="card">
       <h3>What is withdrawn</h3>
-      <p>Any ranking of courses by drought response, withdrawn in round 1 after the detector fired
-      more often with no drought than with one. And now the two population findings that were
-      differenced against the ring, because that difference is largely land cover. This page has
-      published five instrument failures and two withdrawn findings; none of it is hidden.</p>
+      <p>We withdrew the course rankings because we lack local evidence of drought and
+      irrigation. We also withdrew two population findings because differences in land cover
+      between courses and their rings complicate both comparisons.</p>
     </div>
     <div class="card">
       <h3>Where a real measurement would start</h3>
@@ -391,25 +386,23 @@ a{color:var(--pos)}
 <section>
   <h2>The per-course numbers, and why they are not listed</h2>
   <p class="sub">Earlier versions of this page ranked the fifteen highest-scoring courses by
-  name. That table is gone. The per-course measurement failed its control in five separate
-  designs, so a ranking built from it carries no information about water use, and publishing only
-  the positive tail against named private clubs implied one anyway. The distribution is below;
-  every per-course value remains in
+  name. We removed that table because a greenness score cannot establish water use.
+  The distribution is below. Every per-course value remains in
   <a href="https://github.com/xmpuspus/tubig-map/blob/main/data/ndvi_anomaly.csv">the raw data</a>
   for anyone who wants to check the work.</p>
   <div class="cards">
     <div class="card"><h3>Above the old threshold</h3><span class="big" data-n="strong_signal"></span>
-      <p>courses of <span data-n="golf_measured"></span>, against
-      <span data-n="null_strong"></span> that clear the same bar in a season with no drought.</p></div>
+      <p>courses of <span data-n="golf_measured"></span> in Feb-Apr 2024, compared with
+      <span data-n="null_strong"></span> in Feb-Apr 2026.</p></div>
     <div class="card"><h3>Below it, the other way</h3><span class="big" data-n="browned_more"></span>
-      <p>courses browned faster than their surroundings. The old table showed none of these.</p></div>
+      <p>courses lost ground relative to their ring in 2024. The old table showed none of these.</p></div>
     <div class="card"><h3>Distinguishable from zero</h3><span class="big" data-n="ci_positive"></span>
       <p>courses have a 2024 signal whose interval excludes zero, out of
       <span data-n="golf_measured"></span>. That was before the control was found to be
       confounded.</p></div>
     <div class="card"><h3>Barer than their surroundings</h3><span class="big" data-n="inverted_baseline"></span>
-      <p>courses are less green than their ring in normal years, which produces a large positive
-      score by simply returning to normal.</p></div>
+      <p>courses are less green than their ring in the pooled baseline. A narrowing gap
+      can give a positive score.</p></div>
   </div>
 </section>
 
@@ -429,11 +422,10 @@ a{color:var(--pos)}
     golf course. Co-location is stated at the level of the named restricted area only. Capacity
     claims for the national buildout disagree by an order of magnitude across 2025-2026 sources;
     megawatt figures carry their source.</p></div>
-    <div class="card"><h3>One threshold, and it did not work</h3><p>The
+    <div class="card"><h3>How to read the threshold</h3><p>The
     <span data-n="strong_signal_threshold"></span> cutoff was chosen, not discovered: there is no
-    natural break in the distribution. Tested against the no-drought 2026 season it fires more
-    often with no drought than with one, so it is reported here as a failed instrument rather
-    than used to count courses. Every underlying value is in the repo.</p></div>
+    natural break in the distribution. Crossing it describes a change in relative
+    greenness. It does not identify irrigated courses.</p></div>
     <div class="card"><h3>OSM polygons overlap and repeat</h3><p>
     <span data-n="golf_nested"></span> polygons lie wholly inside another mapped course, and
     several courses are split across multiple polygons. Nested polygons are flagged, excluded
@@ -499,16 +491,8 @@ a{color:var(--pos)}
 // +/-0.05, so a full-range ramp would wash everything out. Values beyond the
 // clamp saturate, and the legend says so in numbers rather than words.
 const SIGNAL_MAX = 0.12;
-// The map colours by gap_base, the course-minus-ring greenness contrast in
-// normal dry seasons. That is pooled over five seasons (median ~54 observations
-// per pixel) and is the part of this measurement that survived its control.
-// The single-season 2024 signal is in the popup with its interval, not on the
-// fill, because colouring 138 courses by a statistic that fails its own null
-// would be the map asserting what the analysis withdrew.
-// Round 7 retired the old fill. It coloured by gap_base, the course-minus-ring
-// contrast, which is 0.697-correlated with how built-up the ring is. That drew
-// the confound and called it a measurement. The fill is now the course's own
-// normal-season NDVI, which is undifferenced and so carries no ring in it.
+// The fill uses pooled course NDVI. The popup also shows changes in the
+// course-minus-ring gap, which can reflect land-cover differences.
 const NDVI_LO = 0.30, NDVI_HI = 0.75;
 const fmt = (x, d=3) => x == null ? "no data" : (+x).toFixed(d);
 const signed = (x, d=3) => x == null ? "no data" : ((+x >= 0 ? "+" : "") + (+x).toFixed(d));
@@ -537,19 +521,16 @@ async function boot() {
   }
 
   document.getElementById("hero").innerHTML = `
-    <div class="stat lead"><b>Greener than comparable grass, and mostly not because of water</b>
-      <span>Every earlier finding compared courses against a 300 m ring that is
-      ${summary.lc_ring_tree}% tree and ${summary.lc_ring_built}% buildings; all were withdrawn.
-      Against actual grass, courses are greener. But ${summary.wet_share}% of that gap is still
-      there in the monsoon, when nobody irrigates, and the seasonal part is not significant
-      (p = ${summary.wet_minus_dry_p}). So it measures what a golf course is, turf species, mowing,
-      fertiliser, drainage, rather than what is poured on it.</span></div>
+    <div class="stat lead"><b>Greener than nearby grass, for reasons the images cannot separate</b>
+      <span>Courses were compared with a 300 m ring averaging
+      ${summary.lc_ring_tree}% tree cover and ${summary.lc_ring_built}% buildings.
+      With nearby grass as the comparison, ${summary.wet_share}% of the dry-season gap
+      remains in the monsoon (seasonal difference p = ${summary.wet_minus_dry_p}).
+      Neither comparison measures irrigation.</span></div>
     <div class="stat"><b>5 of 5</b>
-      <span>instruments and designs that still cannot pick out an individual course in a
-      drought</span></div>
+      <span>designs compared Feb-Apr 2024 with Feb-Apr 2026</span></div>
     <div class="stat"><b>2 withdrawn</b>
-      <span>population findings, killed once the ring's land cover was measured and not revived by
-      the matched control</span></div>
+      <span>population findings affected by differences in land cover</span></div>
     <div class="stat"><b>${summary.dc_disclosures} of ${summary.dc_sites}</b>
       <span>data center sites publish any water metric, which never needed a satellite</span></div>`;
 
@@ -566,9 +547,9 @@ async function boot() {
     document.getElementById("legend-keys").open = false;
   }
   const set = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
-  set("i-null", `${summary.null_strong} fire with no drought vs ${summary.strong_signal} with one`);
-  set("i-pop", `${signed(summary.all_mean_2024)} in drought, ${signed(summary.all_mean_2026)} after`);
-  set("i-visible", `${signed(summary.denr_gap_base)} vs ${signed(summary.rest_gap_base)} normal-season gap`);
+  set("i-null", `${summary.null_strong} in Feb-Apr 2026 vs ${summary.strong_signal} in Feb-Apr 2024`);
+  set("i-pop", `${signed(summary.all_mean_2024)} in 2024, ${signed(summary.all_mean_2026)} in 2026`);
+  set("i-visible", `${signed(summary.denr_gap_base)} vs ${signed(summary.rest_gap_base)} baseline gap`);
   set("i-inverted", `${summary.inverted_baseline} of ${summary.golf_measured}`);
   set("i-denr", `${signed(summary.denr_gap_raw)} falls to ${signed(summary.denr_gap_adjusted)}`);
   set("i-obs", `${summary.obs_elnino_median} vs ${summary.obs_base_median}`);
@@ -584,7 +565,7 @@ async function boot() {
     return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" preserveAspectRatio="xMinYMin meet">${body}</svg>`;
   }
 
-  // Grouped bars: two rates per instrument, drought vs no-drought control.
+  // Legacy drought and control keys identify Feb-Apr 2024 and 2026.
   function chartInstruments(el, rows) {
     const W = 440, LEFT = 150, RIGHT = 48, BH = 13, GAP = 5, ROW = 46;
     const H = rows.length * ROW + 26;
@@ -600,13 +581,13 @@ async function boot() {
         <text class="val" x="${LEFT + sc(r.drought) + 6}" y="${y + 11}">${r.drought}%</text>
         <rect class="bar" x="${LEFT}" y="${y + BH + GAP}" width="${sc(r.control)}" height="${BH}" fill="#c9c7c0"></rect>
         <text class="val" x="${LEFT + sc(r.control) + 6}" y="${y + BH + GAP + 11}">${r.control}%</text>
-        <title>${esc(r.name)}: fires on ${r.drought}% of courses in the drought season and ${r.control}% with no drought</title>
+        <title>${esc(r.name)}: ${r.drought}% in Feb-Apr 2024 and ${r.control}% in Feb-Apr 2026</title>
       </g>`;
     });
     b += `<line class="axis" x1="${LEFT}" y1="0" x2="${LEFT}" y2="${H - 20}"></line>`;
     el.innerHTML = svg(W, H, b) +
-      `<div class="swatches"><span><i style="background:#a8451f"></i>drought season</span>
-       <span><i style="background:#c9c7c0"></i>control season, no drought</span></div>`;
+      `<div class="swatches"><span><i style="background:#a8451f"></i>Feb-Apr 2024</span>
+       <span><i style="background:#c9c7c0"></i>Feb-Apr 2026</span></div>`;
   }
 
 
@@ -670,6 +651,7 @@ async function boot() {
     let b = "";
     rows.forEach((r, i) => {
       const y = i * ROW + 6;
+      const label = r.name.startsWith("Drought below") ? "NDVI gap change, 2024 minus 2026" : r.name.startsWith("Course browned") ? "NDVI gap change, 2024 vs baseline" : r.name;
       [["all 138 courses", r.all_courses, r.p_all], ["ring mostly vegetation", r.veg_ring, r.p_veg]]
         .forEach(([lab, v, p], k) => {
           const yy = y + 20 + k * (BH + 6);
@@ -680,10 +662,10 @@ async function boot() {
               fill="${v < 0 ? "#a8451f" : "#6b6a64"}" opacity="${sig ? 1 : 0.35}"></rect>
             <text class="val" x="${LEFT + 132 + Math.max(sc(v), 1.5) + 7}" y="${yy + 11}"
               style="fill:${sig ? "var(--ink)" : "var(--muted)"}">${v.toFixed(4)} &middot; p ${p.toFixed(3)}${sig ? "" : " n.s."}</text>
-            <title>${esc(r.name)}, ${esc(lab)}: ${v.toFixed(4)}, cluster p ${p}</title>
+            <title>${esc(label)}, ${esc(lab)}: ${v.toFixed(4)}, cluster p ${p}</title>
           </g>`;
         });
-      b += `<text class="lab" x="${LEFT}" y="${y + 12}" style="font-weight:600">${esc(r.name)}</text>`;
+      b += `<text class="lab" x="${LEFT}" y="${y + 12}" style="font-weight:600">${esc(label)}</text>`;
     });
     el.innerHTML = svg(W, H, b);
   }
@@ -736,18 +718,18 @@ async function boot() {
           ? '<div class="pop-row" style="font-size:11px;color:#6b6a64">name not in OpenStreetMap; identified by geocoding, see docs</div>'
           : ""}
       <div class="pop-row">${Math.round(p.hectares).toLocaleString()} ha${p.moratorium_area && p.moratorium_area !== "null" ? " &middot; " + p.moratorium_area : ""}</div>
-      <div class="pop-row">own greenness, normal seasons: ${fmt(num(p.golf_base))} NDVI</div>
+      <div class="pop-row">own greenness, Feb-Apr 2019-2023: ${fmt(num(p.golf_base))} NDVI</div>
       <div class="pop-row">its 300 m ring is ${p.ring_built == null ? "unmeasured" :
         Math.round(100 * num(p.ring_built)) + "% built-up"}, so the
         ${fmt(num(p.gap_base))} contrast against it is partly land cover</div>
-      <div class="pop-row">2024 drought signal: ${sig == null ? "no measurement" : signed(sig)}${
+      <div class="pop-row">Feb-Apr 2024 NDVI gap change: ${sig == null ? "no measurement" : signed(sig)}${
         num(p.ci_lo) == null ? "" :
         " (95% " + signed(num(p.ci_lo)) + " to " + signed(num(p.ci_hi)) +
         ((num(p.ci_lo) > 0 || num(p.ci_hi) < 0) ? ")" : ", spans zero)")}</div>
-      <div class="pop-row">same statistic, no-drought 2026: ${sig26 == null ? "no measurement" : signed(sig26)}</div>
+      <div class="pop-row">Feb-Apr 2026 NDVI gap change: ${sig26 == null ? "no measurement" : signed(sig26)}</div>
       <div class="pop-row" style="font-size:11px;color:#6b6a64">${
         p.n_elnino == null ? "" : "based on ~" + Math.round(num(p.n_elnino)) + " cloud-free observations"}${
-        num(p.gap_base) != null && num(p.gap_base) <= 0 ? " &middot; barer than its surroundings in normal years" : ""}${
+        num(p.gap_base) != null && num(p.gap_base) <= 0 ? " &middot; barer than its surroundings in the baseline" : ""}${
         p.contained_in && p.contained_in !== "null" ? " &middot; lies inside another mapped course" : ""}</div>
       ${p.denr_2024 && p.denr_2024 !== "null" ? '<span class="badge">DENR 2024 water directive</span>' : ""}`)
       .addTo(map);
