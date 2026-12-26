@@ -82,9 +82,9 @@ def main():
         sum(1 for r in rows if f(r["irrigation_signal"]) is not None and (f(r["gap_base"]) or 0) <= 0),
     )
 
-    print("\n--- the control season must still fail ---")
-    claim("null fires more than drought", True, s["null_strong"] > s["strong_signal"])
-    claim("null_hit_rate > drought_hit_rate", True, s["null_hit_rate"] > s["drought_hit_rate"])
+    print("\n--- Feb-Apr comparison windows ---")
+    claim("2026 count exceeds 2024 count", True, s["null_strong"] > s["strong_signal"])
+    claim("2026 rate exceeds 2024 rate", True, s["null_hit_rate"] > s["drought_hit_rate"])
 
     print("\n--- the hero and co-location numbers, previously unguarded ---")
     # dc_in_any and dc_disclosures are recomputed from the data files; the two
@@ -266,20 +266,22 @@ def main():
 
     print("\n--- the confound series the site leads with ---")
     # the effect sizes themselves, not only their p values
+    # Legacy summary keys are preserved. Report the comparisons by date.
     conf_expect = {
         "Course browned harder than ring": (-0.0148, 0.0019),
         "Drought below the 2026 control": (-0.0194, -0.0104),
     }
+    labels = dict(zip(conf_expect, ("2024 vs baseline", "2024 vs 2026")))
     for row in s.get("confound_series", []):
         exp = conf_expect.get(row["name"])
         if exp:
-            claim(f"confound '{row['name'][:26]}' all-courses value", row["all_courses"], exp[0], tol=5e-4)
-            claim(f"confound '{row['name'][:26]}' veg-ring value", row["veg_ring"], exp[1], tol=5e-4)
+            claim(f"confound '{labels[row['name']]}' all-courses value", row["all_courses"], exp[0], tol=5e-4)
+            claim(f"confound '{labels[row['name']]}' veg-ring value", row["veg_ring"], exp[1], tol=5e-4)
     for row in s.get("confound_series", []):
-        claim(f"confound '{row['name'][:26]}' significant on all courses", True, row["p_all"] < 0.05)
-        claim(f"confound '{row['name'][:26]}' dead on vegetated rings", True, row["p_veg"] > 0.05)
+        claim(f"confound '{labels[row['name']]}' significant on all courses", True, row["p_all"] < 0.05)
+        claim(f"confound '{labels[row['name']]}' dead on vegetated rings", True, row["p_veg"] > 0.05)
         claim(
-            f"confound '{row['name'][:26]}' effect shrinks",
+            f"confound '{labels[row['name']]}' effect shrinks",
             True,
             abs(row["veg_ring"]) < abs(row["all_courses"]),
         )
@@ -293,9 +295,9 @@ def main():
         ("Grass-matched", "matched_hit_rate", "matched_null_rate"),
     ]:
         if nm in by_name:
-            claim(f"chart {nm} drought", by_name[nm]["drought"], s[hk])
-            claim(f"chart {nm} control", by_name[nm]["control"], s[nk])
-            claim(f"{nm} fails its control", True, s[hk] <= s[nk])
+            claim(f"chart {nm} 2024", by_name[nm]["drought"], s[hk])
+            claim(f"chart {nm} 2026", by_name[nm]["control"], s[nk])
+            claim(f"{nm} 2024 rate <= 2026 rate", True, s[hk] <= s[nk])
 
     print("\n--- the matched control ---")
     mcp = DATA / "matched_control.csv"
@@ -317,7 +319,7 @@ def main():
             tol=0.05,
         )
         claim(
-            "matched still fails its control",
+            "grass-matched 2024 rate < 2026 rate",
             True,
             s["matched_hit_rate"] < s["matched_null_rate"],
         )
@@ -367,11 +369,13 @@ def main():
         claim(f"prose: {label}", True, needle not in flat)
 
     print("\n--- README agrees with the pipeline ---")
-    readme = (ROOT / "README.md").read_text()
+    readme = " ".join((ROOT / "README.md").read_text().split())
     for label, needle in {
-        "designated course count": f"{s['golf_inside_designated']} courses and",
-        "designated site count": f"{s['dc_in_designated']} of {s['dc_sites']} data center sites",
-        "matched gap": "+0.080 NDVI greener",
+        "designated course count": f"{s['golf_inside_designated']} golf courses and",
+        "designated site count": f"{s['dc_in_designated']} of the {s['dc_sites']} data centers",
+        "matched gap": f"Across {s['matched_n']} courses the baseline gap is about {s['matched_gap']:+.3f}.",
+        "2024 rate": f"{s['drought_hit_rate']:.1f}% in Feb-Apr 2024",
+        "2026 rate": f"{s['null_hit_rate']:.1f}% in Feb-Apr 2026",
         "no withdrawn population claim": None,
     }.items():
         if needle is None:

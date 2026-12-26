@@ -58,8 +58,8 @@ await page.evaluate(async () => {
       <div style="font-size:15px;color:#4c4b48;line-height:1.55">
         ${s.golf_inside_designated} of ${s.golf_standalone} mapped courses and
         ${s.dc_in_designated} of ${s.dc_sites} data center sites sit inside a designated critical area.<br>
-        Five satellite designs were tested against a no-drought control season. All five failed,
-        and two population findings were withdrawn.</div>
+        Feb-Apr 2024 and Feb-Apr 2026 imagery cannot establish irrigation at individual
+        courses. Two population findings were withdrawn.</div>
       <div style="margin-top:26px;font-size:15px;color:#6b6a64">tubig-map.vercel.app</div>
     </div>`;
   document.body.appendChild(el);

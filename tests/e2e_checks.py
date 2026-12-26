@@ -119,7 +119,7 @@ def main():
     sigs = [float(r["irrigation_signal"]) for r in rows if r["irrigation_signal"] not in ("", "None")]
     check(
         11,
-        "irrigation signals exist and stay in plausible NDVI-gap range",
+        "NDVI gap changes exist and stay in plausible NDVI-gap range",
         len(sigs) >= 0.9 * len(rows) and all(-0.5 <= s <= 0.5 for s in sigs),
         f"{len(sigs)} signals, min {min(sigs):.3f}, max {max(sigs):.3f}" if sigs else "none",
     )
@@ -227,20 +227,19 @@ def main():
     )
 
     # ---- shareability and interaction -------------------------------------
-    for tag in ("og:title", "og:image", "og:description", "twitter:card", "canonical"):
-        if tag not in html:
-            break
     check(
         26,
         "page ships Open Graph, Twitter card, canonical and favicon",
         all(t in html for t in ("og:title", "og:image", "og:description", "twitter:card", "canonical"))
+        and 'property="og:image" content="https://tubig-map.vercel.app/favicon.svg"' in html
+        and 'name="twitter:card" content="summary"' in html
         and 'rel="icon"' in html
         and (SITE / "favicon.svg").exists(),
     )
     og = SITE / "og-card.png"
     check(
         27,
-        "og-card.png exists and is a non-trivial image",
+        "historical og-card.png is preserved outside the preview metadata",
         og.exists() and og.stat().st_size > 40000,
         f"{og.stat().st_size // 1024} KB" if og.exists() else "missing",
     )
@@ -257,7 +256,11 @@ def main():
     check(
         30,
         "page states the satellite windows are not the current crisis",
-        "not a picture of that crisis" in " ".join(html.split()),
+        all(text in " ".join(html.split()) for text in (
+            "Neither window covers the July water shortage", "July 19, 2026",
+            "152.85 m", "July 16 to 30, 2026", "https://www.pagasa.dost.gov.ph/flood",
+            "https://www.pagasa.dost.gov.ph/climate/el-nino-la-nina/advisories",
+        )) and not re.search(r"lowest recorded|live right now|79 percent", html, re.I),
     )
     # Greenness is never read as volume (docs/DECISIONS.md). These phrasings all
     # assert water use from an NDVI contrast, which the measurement cannot do.
@@ -281,23 +284,31 @@ def main():
     # Each of these locks a finding that cost a critic round to establish.
     check(
         32,
-        "the matched empirical null is computed and still fails",
+        "more courses cross the same NDVI threshold in 2026 than in 2024",
         summary["null_strong"] > summary["strong_signal"]
         and summary["null_hit_rate"] > summary["drought_hit_rate"],
-        f"{summary['null_strong']} fire with no drought vs {summary['strong_signal']} with one",
+        f"{summary['null_strong']} in 2026 vs {summary['strong_signal']} in 2024",
     )
     flat33 = " ".join(html.split())
     check(
         33,
-        "the failed control is the first finding shown, and every instrument is charted",
-        "none detects drought irrigation per course" in flat33
+        "all five chart series use descriptive windows without inferred local conditions",
+        all(text in flat33 for text in (
+            f"{summary['drought_hit_rate']:.1f}% crossed the cutoff in Feb-Apr 2024",
+            f"{summary['null_hit_rate']:.1f}% in Feb-Apr 2026",
+            "15 Luzon provinces", "March 9, 2026", "without verified local drought or irrigation records",
+            "Feb-Apr 2024 NDVI gap change", "Feb-Apr 2026 NDVI gap change",
+            "${r.drought}% in Feb-Apr 2024 and ${r.control}% in Feb-Apr 2026",
+            "NDVI gap change, 2024 minus 2026", "We withdrew the course rankings",
+        ))
+        and not re.search(r"no[ -]drought|control season|mostly not because of water|nobody irrigates", flat33, re.I)
         and "ch-instruments" in html
         and len(summary["instrument_series"]) == 5
         and all(
             r["control"] >= r["drought"] for r in summary["instrument_series"]
-        )  # every instrument fires at least as often with no drought
+        )  # legacy keys correspond to 2026 and 2024
         and "summary.null_strong" in html,
-        f"{len(summary['instrument_series'])} instruments, all fire >= as often in the control",
+        f"{len(summary['instrument_series'])} instruments, 2026 rates >= 2024 rates",
     )
     dc_building = [p for p in dcp if "building" in str(p.get("precision", "")).lower()]
     check(
@@ -317,7 +328,7 @@ def main():
         (DATA / "ndvi_quality.csv").exists()
         and summary["obs_elnino_median"] > 5
         and summary["obs_base_median"] > summary["obs_elnino_median"],
-        f"drought median {summary['obs_elnino_median']}, base {summary['obs_base_median']}",
+        f"2024 median {summary['obs_elnino_median']}, base {summary['obs_base_median']}",
     )
     check(
         39,
@@ -444,7 +455,7 @@ def main():
     check(
         59,
         "the page shows both control frames and the confound, and no withdrawn hero",
-        "mostly not because of water" in " ".join(html.split())
+        "Neither comparison measures irrigation" in " ".join(html.split())
         and "ch-frames" in html
         and "ch-confound" in html
         and "Browner, not greener" not in html,
@@ -465,7 +476,7 @@ def main():
 
     check(
         63,
-        "the matched control exists and its per-course detector still fails",
+        "the grass-matched comparison has a negative 2024 minus 2026 rate difference",
         (DATA / "matched_control.csv").exists()
         and summary.get("matched_excess") is not None
         and summary["matched_excess"] < 0
@@ -482,7 +493,7 @@ def main():
         65,
         "the one surviving satellite result is stated as a contrast, never as water",
         summary.get("matched_gap", 0) > 0
-        and "greener than nearby grassland" in " ".join(html.split())
+        and "Greener than nearby grass" in " ".join(html.split())
         and "cannot say how much water" in " ".join(html.split()),
     )
 
@@ -546,7 +557,8 @@ def main():
         summary.get("parcel_gap") is not None
         and len(summary.get("frame_series", [])) == 3
         and "ch-frames" in html
-        and "barely seasonal" in " ".join(html.split()),
+        and "pixel frame and the parcel frame differ" in flat33
+        and "Seasonal comparison" in flat33,
         f"pixel {summary.get('matched_gap')} vs parcel {summary.get('parcel_gap')}",
     )
 
@@ -565,7 +577,8 @@ def main():
         summary.get("wet_share") is not None
         and summary["wet_share"] > 50
         and summary.get("wet_minus_dry_p", 0) > 0.05
-        and "mostly not because of water" in " ".join(html.split()),
+        and "${summary.wet_share}% of the dry-season gap remains in the monsoon" in flat33
+        and "We cannot separate watering" in flat33,
         f"{summary.get('wet_share')}% present in the monsoon",
     )
     check(
@@ -578,7 +591,12 @@ def main():
     check(
         75,
         "every key the social card renders exists in summary.json",
-        card_keys and card_keys <= set(summary),
+        card_keys and card_keys <= set(summary)
+        and "Feb-Apr 2024 and Feb-Apr 2026" in card_txt
+        and "cannot establish irrigation" in card_txt
+        and not re.search(r"no[ -]drought|control season", card_txt, re.I)
+        # The historical PNG still has the old caption. Keep it out of previews.
+        and "og-card.png" not in html,
         ", ".join(sorted(card_keys - set(summary))) or f"{len(card_keys)} keys all present",
     )
 

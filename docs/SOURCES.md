@@ -99,34 +99,27 @@ subset is restated here with links.
 ## Stay-green measurement (this project's own computation)
 
 - Sentinel-2 L2A harmonized, Cloud Score+ mask (cs_cdf >= 0.65), NDVI medians
-  at 10 m, Feb-Apr windows: 2019-2023 pooled (base), 2024 (El Nino), 2026
-  (latest). Per course: NDVI inside the polygon (20 m inward buffer) vs a
-  30-300 m control ring excluding all golf land. Irrigation signal =
-  (golf - ring) El Nino gap minus the same gap in normal years.
-- This measures relative greenness under drought, not water volume. A positive
-  signal is consistent with irrigation; it is not a meter reading and carries
-  no accusation. Method and thresholds: `pipeline/ndvi_anomaly.py`.
+  at 10 m, Feb-Apr windows: 2019-2023 pooled baseline, Feb-Apr 2024 and
+  Feb-Apr 2026. For each course, subtract the 30-300 m ring median
+  (excluding all golf land) from the interior median (20 m inward buffer).
+  Subtract the baseline gap from each window’s gap. The legacy field
+  `irrigation_signal` stores relative greenness change for 2024. It cannot
+  identify irrigation. Method and thresholds: `pipeline/ndvi_anomaly.py`.
 
-## Current water and ENSO conditions (verified 2026-07-20)
+## July 2026 water shortage
 
-Used only in the "Why this is live right now" block. The satellite windows are
-Feb-Apr 2024 and Feb-Apr 2026; neither shows July 2026, and the page says so.
+The Angat readings provide historical context only. The Feb-Apr 2024 and
+Feb-Apr 2026 satellite windows both predate the July events described here.
 
-- Angat Dam at 152.85 m, its lowest recorded level, 7.15 m below the 160 m
-  critical level and 27.15 m below the 180 m minimum operating level. The
-  record fell repeatedly through July 2026 (156.68 m on 9 July, 155.91 m on
-  12 July), so any figure needs its date attached.
-  https://bworldonline.com/the-nation/2026/07/09/762296/angat-dam-dips-to-another-record-low-water-level-despite-inclement-weather-says-pagasa/
-- NWRB cut the MWSS allocation from 48 to 46 cubic meters per second for
-  July 16 to 30, 2026. Philstar, 2026-07-20:
-  https://www.philstar.com/nation/2026/07/20/2543243/mwss-water-allocation-reduced-anew
-- ENSO: La Nina ended 2026-03-09; ENSO-neutral held through the first half of
-  2026; PAGASA raised an El Nino Alert on a 79 percent chance of El Nino over
-  June to August 2026, persisting into early 2027.
-  https://www.pagasa.dost.gov.ph/climate/el-nino-la-nina/advisories
-  This is what licenses reading Feb-Apr 2026 as a normal-season comparison
-  rather than a second drought. State it as "El Nino Alert, forecast to
-  strengthen", never as "strong El Nino now".
+- [Philstar, July 20, 2026](https://www.philstar.com/nation/2026/07/20/2543243/mwss-water-allocation-reduced-anew)
+  reported the previous day’s Angat level (152.85 m on July 19, 2026) and the
+  NWRB cut in the MWSS allocation from 48 to 46 cubic meters per second for
+  July 16 to 30, 2026.
+- [Metro Pacific Water](https://metropacificwater.com/newsroom/sjdm-lgu-races-against-time-to-cushion-el-nino-impact-as-angat-dam-hits-historic-low-of-152-19-meters)
+  quoted an MWSS official citing a lower level of 152.19 m on July 21, 2026.
+- PAGASA publishes [dam levels](https://www.pagasa.dost.gov.ph/flood) and dated
+  [El Niño and La Niña advisories](https://www.pagasa.dost.gov.ph/climate/el-nino-la-nina/advisories).
+  These links are for updates. The map does not fetch these reports.
 - NWRB Resolution 05-0925 telemetry deadline was 2025-12-31. No compliance
   data, audit or dataset published as of 2026-07-20. Confirmed by search, a
   negative result rather than a citation.
@@ -164,10 +157,9 @@ so neither shifted materially.
   Both produce a large persistent gap. Any statement that the DENR-named
   courses are or are not heavier water users would be a volume claim, and per
   docs/DECISIONS.md the volume comparison stays uncomputable.
-- Headline counts were re-run against the size filter. 46 browned versus 28
-  stayed green across all 138; 28 versus 19 across the 85 courses of at least
-  20 hectares. Published because the same polygons the leaderboard excludes as
-  too noisy to rank should not silently carry a headline count.
+- In 2024, the gap fell by at least 0.03 NDVI for 46 courses and rose by
+  at least 0.03 for 28 across all 138. Among 85 courses of at least 20
+  hectares, the counts were 28 and 19.
 
 ## Data center pin precision, and what it forbids
 
@@ -199,17 +191,16 @@ flip the answer.
   entirely on mixed edge pixels. They are flagged with `edge_only` in
   data/ndvi_anomaly.csv, and they are already excluded from the published table
   by the 20 ha floor.
-- **The control ring is weakly protective.** Differencing against the ring
-  reduces the spread of the drought-season measure by about 1.5 percent while
-  substantially reordering which courses rank highest, and 45 of 138 rings
-  greened during the drought rather than browning. The ring removes shared
-  weather in principle; in practice it adds its own land-cover signal.
+- **The ring changes the comparison.** Differencing reduces the spread of the
+  2024 measure by about 1.5 percent. In 45 of 138 rings greenness increased
+  relative to baseline. Course interiors are 61% grass while rings are 52%
+  tree cover and 23% built-up, so land cover can affect both the gap and its change.
 - **No asset version pin.** Earth Engine reprocesses collections. This project
   records the run date of each pipeline output in data/PROVENANCE.json but does
   not pin an immutable asset version, so a re-run can legitimately differ from
   the committed CSVs.
 
-## Uncertainty and the control season
+## Uncertainty and comparison windows
 
 - Observation counts. pipeline/ndvi_quality.py records, per course and per
   control ring, the per-pixel count of unmasked Sentinel-2 observations and the
@@ -226,11 +217,15 @@ flip the answer.
   bound on uncertainty from temporal sampling only. It does not cover
   geolocation, BRDF, atmospheric correction residual, or the control ring's
   land-cover mismatch.
-- The control season. Feb-Apr 2026 was ENSO-neutral, so the same statistic
-  computed on it is a matched empirical null. analysis/empirical_null.py. The
-  threshold fires on 29.0 percent of courses there against 20.3 percent in the
-  drought season. That result governs the whole per-course layer and is
-  reported on the site rather than in a footnote.
+- PAGASA’s [March 9, 2026 final La Niña advisory](https://www.pagasa.dost.gov.ph/press-release/201)
+  announced a return to ENSO-neutral levels during the imagery window.
+  Its [April assessment, page 1](https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/climate/monthlyclimateassessment/MCAO_ENAlert_05072026_OS.pdf#page=1)
+  reported meteorological drought in 15 Luzon provinces despite neutral
+  Pacific conditions. The regional index and provincial assessments do not
+  establish course-level drought or irrigation.
+- The same threshold was crossed by 20.3% in Feb-Apr 2024 and 29.0% in
+  Feb-Apr 2026. The historical field names in `analysis/empirical_null.py`
+  and the summary describe a comparison, without a verified negative sample.
 
 ## Disclaimer
 

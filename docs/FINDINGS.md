@@ -49,86 +49,57 @@ usually goes wrong.
    the designated LGUs, and got smaller each time: the counts started at 45
    courses and 11 sites. See the geography findings below.
 
-## What the satellite measured, and where it failed
+## Satellite comparisons and their limits
 
-Method: Sentinel-2 NDVI, courses vs 300 m control rings, Feb-Apr windows,
-2024 El Nino against 2019-2023 normal, with ENSO-neutral 2026 as a control.
-Greenness, not liters.
+Sentinel-2 NDVI inside each course minus NDVI in its 30-300 m ring,
+relative to the pooled Feb-Apr 2019-2023 gap. The ring is 52% tree cover
+and 23% built-up while the interior is 61% grass. Land cover can affect
+the contrast even when water use is unknown.
 
-**Read finding 8 before any of the others.** It governs how much weight the
-per-course numbers can carry, which is close to none.
-
-8. The per-course stay-green threshold does not detect drought irrigation.
-   Feb-Apr 2026 was ENSO-neutral, so the identical statistic computed on it is a
-   matched control with nothing to detect. The threshold fires on 20.3 percent
-   of courses in the drought season and **29.0 percent in the control season**,
-   and the two distributions have the same spread to within 3 percent
-   (sd 0.0658 vs 0.0639). A detector that fires more often when there is no
-   drought is not measuring drought response. The count 40 was computed in the
-   first pass, sat in analysis/results.json, and never reached the site while
-   the drought-season count of 28 ran as a hero stat. That was this project's
-   worst error. Withdrawn: any ranking of individual courses by drought
-   response, and the former findings that 28 courses "stayed green" and that
-   13 of them "went back" in 2026.
+8. The 0.03 NDVI threshold was crossed by 28 of 138 courses (20.3%) in
+   Feb-Apr 2024 and 40 (29.0%) in Feb-Apr 2026. Standard deviations were
+   0.0658 and 0.0639 respectively. The original site highlighted 28 and
+   omitted 40. Neither window provides verified course-level drought or
+   irrigation observations (see finding 21). We withdraw the course ranking
+   and the interpretation of 28 as courses that stayed green and 13 as
+   courses that subsequently reverted.
    Script: analysis/empirical_null.py.
 
-9. It is not the wrong index. The strongest objection to finding 8 was that
-   NDVI measures greenness while water stress appears first in canopy moisture,
-   so a moisture index would work where greenness does not. NDMI, built on B8A
-   and B11 from the same Sentinel-2 collection this project was already
-   querying, was run through the identical geometries, mask, windows and
-   threshold. It fails the same control: hit rate 15.9 percent in the drought
-   season against a 21.0 percent null rate, an excess of -5.1 points against
-   -8.7 for NDVI. The two indices correlate at +0.88 and share 12 of their top
-   15 courses, so they agree with each other and both disagree with the drought.
-   One dry season of 10 m optical imagery cannot resolve per-course irrigation
-   response against a 300 m ring, whatever bands are used. Pipeline:
+9. NDMI uses Sentinel-2 B8A and B11 with the same geometries, mask,
+   windows and threshold. The shares were 15.9% in 2024 and 21.0% in
+   2026 (-5.1 percentage points, compared with -8.7 for NDVI). The indices
+   correlate at +0.88 and share 12 of their 15 highest values by course.
+   Agreement between indices cannot validate water use. Pipeline:
    pipeline/ndmi_anomaly.py, comparison: analysis/index_shootout.py.
 
-10. Nor is it the wrong physics. Reflectance indices read colour; irrigation's
-    actual signature is evaporative cooling, and Landsat Collection 2 surface
-    temperature has been free in Earth Engine throughout. Run through the same
-    geometries, windows and control, it fails as well: 29.9 percent of courses
-    show extra cooling in the drought season against 32.1 percent in the control,
-    an excess of -2.2 points. Three instruments, three physical channels
-    (greenness, canopy moisture, temperature), none able to resolve a single
-    course. Pipeline: pipeline/lst_anomaly.py.
+10. Landsat Collection 2 surface temperature showed extra relative cooling
+    for 29.9% of courses in 2024 and 32.1% in 2026 (-2.2 percentage points).
+    Pipeline: pipeline/lst_anomaly.py.
 
-11. And it is not the seasonal median throwing away the shape of the season.
-    This project listed within-season time series as its own missing input. It
-    was not missing: Sentinel-2 revisits every five days. Taking the slope of the
-    course-minus-ring gap across Feb, Mar and Apr composites and judging it by
-    the same control gives a negative excess at every threshold swept, from
-    -4.4 to -7.4 points. The slope signal correlates +0.03 with the
-    seasonal-median signal, so it is genuinely different information, which makes
-    this an independent test that fails independently rather than the same test
-    restated. Four instruments, four physical channels, four failures.
+11. The slope of the course-minus-ring gap across February, March and April
+    composites gives differences of -4.4 to -7.4 percentage points (2024
+    minus 2026) across the thresholds tested. Its correlation with the
+    seasonal median statistic is +0.03.
     Pipeline: pipeline/ndvi_subseasonal.py, test: analysis/subseasonal_test.py.
 
-12. A control matched on land cover recovers one real finding and kills the
-    rest. The 300 m annulus was replaced with grassland pixels only, taken from
-    ESA WorldCover inside a 1 km ring with all golf land excluded, so the
-    comparison is turf against turf and only water varies (115 courses have
-    enough grass nearby to support it). Three results:
+12. The grass comparison uses ESA WorldCover grassland pixels in a 1 km
+    ring excluding golf land. It covers 115 courses. Soil, rainfall and
+    management may still differ.
 
-    - Golf turf is +0.0801 NDVI greener than the grassland around it in normal
-      dry seasons, cluster p below 0.0001. This is the only positive satellite
-      result in the project that survives a control holding land cover fixed. It
-      says managed turf beats unmanaged grass, which is what management looks
-      like. It is not a water volume and cannot be converted into one.
-    - The per-course detector still fails: 33.0 percent fire in the drought
-      against 38.3 percent in the control, an excess of -5.3 points. Fifth
-      design, fifth failure.
-    - The withdrawn population finding does not come back: -0.0005, cluster
-      p = 0.95, against -0.0194 and p = 0.024 on the old annulus. The round 7
-      withdrawal was correct rather than an overshoot.
+    - The pooled baseline gap is +0.0801 NDVI (cluster p below 0.0001).
+      This comparison cannot separate irrigation from other management.
+    - Threshold shares were 33.0% in 2024 and 38.3% in 2026, a difference
+      of -5.3 percentage points using the displayed rates.
+    - The between-window shift was -0.0005, cluster
+      p = 0.95, against -0.0194 and p = 0.024 on the old annulus. The population interpretation
+      remains withdrawn.
 
     Pipeline: pipeline/matched_control.py, test: analysis/matched_test.py.
 
 13. WITHDRAWN by findings 11 and 12. The thermal channel was published as
     independent corroboration of the population result: courses 0.046 K cooler
-    than their surroundings in normal seasons and 0.068 K warmer in the drought,
-    a shift of +0.343 K (cluster p = 0.022), with the per-course thermal and
+    than their surroundings in the pooled baseline and 0.068 K warmer in 2024.
+    The 2024 minus 2026 comparison gave +0.343 K (cluster p = 0.022), with the per-course thermal and
     NDVI signals correlating -0.610. Every one of those numbers is differenced
     against the same 300 m ring, which is 52 percent tree and 23 percent
     built-up, so the thermal result inherits the same land-cover confound:
@@ -138,8 +109,8 @@ per-course numbers can carry, which is close to none.
     saw it.
 
 14. WITHDRAWN by findings 11 and 12. This was the project's surviving
-    population result: across 138 courses the mean signal was -0.0148 in the
-    drought season against +0.0046 in the control, a paired shift of -0.0194,
+    population result: across 138 courses the mean signal was -0.0148 in
+    2024 against +0.0046 in 2026, a paired shift of -0.0194,
     published at cluster p = 0.0231 after a 12.8-fold spatial-independence
     penalty. It replicated in the independent 2019 El Nino season, and the
     baseline choice could not move it.
@@ -147,13 +118,9 @@ per-course numbers can carry, which is close to none.
     It does not survive the ring's land cover. Restricting to courses whose ring
     is at least 70 percent vegetation the shift falls to -0.0104 (cluster
     p = 0.35), and rebuilding the control from grassland pixels only gives
-    -0.0005 (cluster p = 0.95). The effect was the difference between turf and
-    rooftops, not between a drought and a normal year. The 2019 replication was
-    real and replicated the same confound twice.
-
-    What replaced it is finding 12: golf turf is +0.0801 NDVI greener than
-    matched grassland in normal dry seasons, which is a level rather than a
-    drought response and survives a control that holds land cover fixed.
+    -0.0005 (cluster p = 0.95). The 2019 comparison also used the mixed
+    ring. Finding 12 describes a baseline greenness gap, whose magnitude
+    depends on the choice of comparison land.
 
 ## Group comparisons (2026-07-20)
 
@@ -173,34 +140,27 @@ rather than assumed. Three corrections applied after the 2026-07-20 doubt round:
 - **Resolution floor.** 20,000 permutations cannot resolve below about 5 in
   100,000, so anything smaller is reported as a bound rather than a value. Scripts: `analysis/ndvi_cuts.py`, `analysis/verify_confounders.py`.
 
-15. Most Philippine golf courses did not stay green. Across all 138 measured
-    courses the mean 2024 signal is -0.0148 and the median -0.0079, with only
-    40.6 percent positive. 46 courses browned at least 0.03 more than their
-    surroundings against 28 that stayed green by that margin. The stay-green
-    pattern is a minority behaviour, which is the opposite of the direction the
-    viral version of this argument runs. Robustness: restricting to the 85
-    courses of at least 20 hectares, the same polygons the leaderboard trusts,
-    it is 28 browned against 19 stayed green. The direction holds either way,
-    but that subset is confirmation only in direction: a block bootstrap over
-    the 60 spatial clusters puts P(browned <= stayed) at 0.111 for the >= 20 ha
+15. Across all 138 measured courses the mean 2024 change in the NDVI gap
+    was -0.0148 and the median -0.0079, with 40.6 percent positive.
+    The gap decreased by at least 0.03 for 46 courses and increased by
+    that margin for 28. Among 85 courses of at least 20 hectares the counts
+    were 28 and 19. The direction holds in both groups, with a caveat:
+    a block bootstrap over the 60 spatial clusters puts P(browned <= stayed) at 0.111 for the >= 20 ha
     subset against 0.031 for all 138. The full-population version is the one to
     quote.
 
-16. The named courses are the most conspicuously green, and their drought
-    behaviour did not differ. In normal years the DENR-named courses stand out
+16. In the pooled baseline the DENR-named courses stand out
     against their surroundings by an NDVI gap of +0.2797, against +0.0581 for
     every other mapped course (permutation p < 0.0001). Much of that is
-    location: Metro Manila courses average +0.3083 against +0.0507 elsewhere,
-    because the surroundings are built up. Their drought-season change was
-    statistically indistinguishable from every other course (p = 0.70).
+    location: Metro Manila courses average +0.3083 against +0.0507 elsewhere.
+    The 2024 change in the gap did not differ significantly between named
+    and unnamed courses (p = 0.70).
 
     What this does not support: any claim that the named courses use less water
     than unnamed ones, or that the selection was unjustified. A persistent
     greenness contrast is equally consistent with heavier year-round irrigation
     and with simply being green land in a dense city, and gap_base cannot
-    separate those two. Per DECISIONS.md the volume comparison stays
-    uncomputable, so this finding is stated as measured contrast and a null on
-    drought response, and nothing further.
+    separate those two. The volume comparison remains uncomputable.
 
     An earlier draft of this finding controlled for location by comparing named
     against unnamed Metro Manila courses (+0.3436 vs +0.2306, p = 0.023). That
@@ -208,20 +168,15 @@ rather than assumed. Three corrections applied after the 2026-07-20 doubt round:
     2, 4 and 27 hectares, so four of the five are driving ranges or slivers and
     the group is not a usable control. See analysis/check_sliver_sensitivity.py.
 
-17. WITHDRAWN by finding 8. When the drought lifted, roughly half went back. Of the 28 courses with a
-    clear 2024 stay-green signal, 13 fell below the threshold in the normal
-    Feb-Apr 2026 season and 15 stayed elevated. The group mean fell from +0.0675
-    to +0.0439 (paired permutation p = 0.0044). Control rings did not shift
-    between the base period and 2026 (-0.0007, p = 0.85), so this is not
-    land-use change around the courses manufacturing the signal. This is
-    withdrawn: selecting the 28 courses on an extreme 2024 value and re-measuring
-    guarantees a drop toward the mean even with no change in the world, and the
-    control season shows the underlying statistic is noise-dominated anyway. The
-    ring-stability check remains valid and is retained above.
+17. WITHDRAWN by finding 8. Of the 28 courses above the 2024 threshold,
+    13 fell below it in 2026 and 15 remained above. The group mean fell
+    from +0.0675 to +0.0439 (paired permutation p = 0.0044). Selecting
+    extreme 2024 values makes regression toward the mean a concern.
+    The average ring change from baseline to 2026 was -0.0007 (p = 0.85).
 
 18. WITHDRAWN by findings 8 and 22. The area rollup was computed over five
     whole provinces that are not the restricted geography, and it ranked areas
-    by a per-course statistic that fails its control, on groups as small as
+    by an unvalidated per-course statistic, on groups as small as
     n = 2. Nothing in it survives both corrections. The one part that does
     survive is the null it was published with: being inside a restricted area
     does not predict the signal (inside -0.0123 vs outside -0.0160, p = 0.76).
@@ -231,7 +186,7 @@ rather than assumed. Three corrections applied after the 2026-07-20 doubt round:
     n = 138). That p clears a Bonferroni threshold for a 10-test family but not
     for the full 21-test family this project ran (threshold 0.0024), the
     correlation explains 6 percent of rank variance, and the underlying
-    per-course signal fails its control under finding 8. Not published on the
+    per-course signal lacks ground truth (finding 8). Not published on the
     site.
 
 Not published, and why: a naive nearest-neighbour computation puts one data
@@ -242,21 +197,17 @@ Center, DITO CO64), so no claim about physical
 adjacency between the two industries is supportable from this data. Only
 co-location at the level of the restricted area is stated.
 
-## Why it is live now (2026-07-20)
+## July 2026 context and the earlier imagery
 
-The satellite windows are 2024 and 2026. Neither shows the present crisis, and
-the site says so. What makes the measurement worth reading this month:
-
-20. Angat Dam, which supplies about 90 percent of Metro Manila's raw water, is
-    at its lowest recorded level: 152.85 m, which is 7.15 m below the 160 m
-    critical level and 27.15 m below the 180 m minimum operating level. The
-    NWRB cut the MWSS allocation from 48 to 46 cubic meters per second for
-    July 16 to 30, 2026.
-21. PAGASA has raised an El Nino Alert, with a 79 percent chance of El Nino
-    over June to August 2026 persisting into early 2027. La Nina ended on
-    9 March 2026 and ENSO-neutral conditions held through the first half of the
-    year, which is what makes Feb-Apr 2026 a valid normal-season comparison.
-    The Feb-Apr 2027 dry season is the one at risk.
+20. Angat Dam’s level was 152.85 m on July 19, 2026. The NWRB cut the
+    MWSS allocation from 48 to 46 cubic meters per second for July 16 to 30,
+    2026. Neither imagery window covers July. See [sources](SOURCES.md).
+21. On [March 9, 2026](https://www.pagasa.dost.gov.ph/press-release/201) PAGASA announced
+    the end of La Niña. Its [April assessment](https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/climate/monthlyclimateassessment/MCAO_ENAlert_05072026_OS.pdf#page=1)
+    reported meteorological drought in 15 Luzon provinces alongside
+    ENSO-neutral conditions in the tropical Pacific. The transition fell
+    within Feb-Apr 2026. Regional ENSO status cannot establish rainfall
+    or irrigation at individual courses.
 22. NWRB Resolution 05-0925 required telemetered meters on industrial and
     municipal permits at or above 10 L/s by 2025-12-31. No compliance data,
     audit or dataset has been published as of July 2026. The measurement on
@@ -297,7 +248,6 @@ the site says so. What makes the measurement worth reading this month:
     gallons per day, orders of magnitude beyond either. Any golf-vs-data-center
     argument is a fight over rounding errors in the water budget, which is
     itself the finding: the debate is about visibility and consent, not volume.
-    Finding 14 sits with that reading without proving it: the named courses
-    are the most visible from above, and their drought behaviour did not set
-    them apart. Whether they were the right courses to name is a question about
+    Finding 16 describes a larger baseline contrast for the named courses.
+    Whether they were the right courses to name is a question about
     volume, and volume is exactly what nobody can currently compute.
