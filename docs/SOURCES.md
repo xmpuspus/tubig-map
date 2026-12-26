@@ -82,19 +82,24 @@ subset is restated here with links.
 - NWRB Resolution 05-0925 (Sept 2025): telemetered meters required for
   industrial/municipal permits >= 10 L/s. The dataset that would settle this
   map's question, not yet published.
-- Regulatory asymmetry (the map's strongest claim, and the one that needs no
-  satellite). NWRB Resolution 003-0109 (21 Jan 2009), "Policy Recommendation for
-  Golf Courses in Critical Areas", sets a per-hectare monthly turfgrass water
-  allocation, mandatory deep-well metering with quarterly extraction reporting,
-  refusal of new golf deep-well permits, and closure of non-complying wells,
-  across eleven named critical areas. It names golf and nothing else. The DENR
-  then named 13 golf courses in a May 2024 El Nino conservation order (GMA News,
-  2024-05-07). No PH regulator has issued a water directive naming a data center;
-  scrutiny of that buildout is about power (PCIJ, Jan 2026:
-  https://pcij.org/2026/01/11/data-centers-raise-concerns/). Both resolutions
-  are committed in docs/sources/. Whether 003-0109 remains in force in 2026 is
-  not confirmed; it is cited as the historical record of single-sector scrutiny,
-  which is what the asymmetry claim rests on.
+- The [2009 NWRB resolution](sources/NWRB_Res_003-0109_golf_2009.pdf)
+  (003-0109, January 21) addressed golf courses in critical areas. It set
+  turfgrass water allocations and deep-well metering and reporting rules,
+  restricted new wells and provided for closure in specified cases. Its
+  current status has not been verified.
+- The count comes solely from May 2024 DENR Bulletin No. 4 as reported by
+  [The Philippine Star, May 8](<https://www.philstar.com/nation/2024/05/08/2353436/save-water-13-golf-courses-metro-manila-told/amp>).
+  Its list covers 13 golf courses and 0 data centers. The two golf records
+  cannot establish a nationwide count of water directives. The
+  [PCIJ article](https://pcij.org/2026/01/11/data-centers-raise-concerns/)
+  describes power concerns and cannot establish the scope of water oversight.
+- DENR-EMB CALABARZON issued [ECC-R4A-2024-07-0083, page 3](https://eiais.emb.gov.ph/internal/Secured/Uploads/ECC/0d0cd1da-72b8-4b47-8019-4a9688e8c3cf.pdf#page=3)
+  on January 3, 2025 for ePLDT’s VITRO Sta. Rosa data center expansion.
+  The certificate is a planning tool. [Condition 3, page 5](https://eiais.emb.gov.ph/internal/Secured/Uploads/ECC/0d0cd1da-72b8-4b47-8019-4a9688e8c3cf.pdf#page=5)
+  requires a drainage system and a wastewater treatment facility for effluents.
+  This facility-specific condition is separate from a drought directive.
+  The certificate grants no groundwater permit and establishes neither
+  actual withdrawals nor compliance.
 
 ## Stay-green measurement (this project's own computation)
 

@@ -602,8 +602,20 @@ def main():
 
     check(
         76,
-        "the regulatory asymmetry cites the golf-specific resolution and commits it",
+        "golf counts stay scoped to the bulletin, separate from the VITRO condition",
         "003-0109" in html
+        and "DENR Bulletin No. 4" in html and "only to this bulletin" in flat33
+        and all(f'<span data-n="{key}">{summary[key]}</span>' in html
+                for key in ("denr_named_golf", "denr_named_dc"))
+        and "only to this bulletin" in card_txt
+        and "ECC-R4A-2024-07-0083" in html and "wastewater treatment facility" in flat33
+        and not re.search(
+            r"no (?:Philippine|PH) regulator has|ever named in a Philippine regulator|"
+            r"never named a data center|named zero data centers|entirely about power",
+            " ".join((html + card_txt + (ROOT / "README.md").read_text()
+                      + (ROOT / "docs/FINDINGS.md").read_text()
+                      + (ROOT / "docs/SOURCES.md").read_text()).split()), re.I,
+        )
         and (ROOT / "docs" / "sources" / "NWRB_Res_003-0109_golf_2009.pdf").exists()
         and (ROOT / "docs" / "sources" / "NWRB_Res_001-0904_critical_areas_2004.pdf").exists(),
     )

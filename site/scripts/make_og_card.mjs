@@ -53,8 +53,8 @@ await page.evaluate(async () => {
           ${s.denr_named_golf} vs ${s.denr_named_dc}</span>
       </div>
       <div style="font-size:19px;line-height:1.4;color:#4c4b48;margin-bottom:20px;max-width:52ch">
-        golf courses versus data centers ever named in a Philippine regulator's
-        water directive, though both sit on the same restricted groundwater</div>
+        golf courses versus data centers on the reported list in DENR Bulletin No. 4
+        (May 2024). The counts apply only to this bulletin.</div>
       <div style="font-size:15px;color:#4c4b48;line-height:1.55">
         ${s.golf_inside_designated} of ${s.golf_standalone} mapped courses and
         ${s.dc_in_designated} of ${s.dc_sites} data center sites sit inside a designated critical area.<br>

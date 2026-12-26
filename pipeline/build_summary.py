@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SITE_DATA = ROOT / "site" / "data"
 
-# Directive facts, not computed: 13 courses named by DENR (May 2024, GMA News),
-# zero data centers ever named in a PH water directive (see docs/SOURCES.md).
+# Reported list in DENR Bulletin No. 4 (May 2024) only. See docs/SOURCES.md.
+# These counts do not measure nationwide regulatory coverage.
 DENR_NAMED_GOLF = 13
 DENR_NAMED_DC = 0
 
