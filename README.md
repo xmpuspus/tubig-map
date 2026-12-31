@@ -55,8 +55,11 @@ adversarial review that produced most of them is in
   and cities. That is far smaller than the five whole provinces, or all of Metro
   Manila, that earlier versions drew. Inside the real areas sit 14 golf courses and 4 of the
   14 data centers, against 45 and 11 when the map drew whole provinces.
-- **1 of 14 tracked data centers publishes a water metric.** A regulatory
-  requirement is a different kind of evidence. For example, the
+- **1 of 14 data center records includes WUE.** The snapshot has one
+  NARRA1 specification, two unquantified rainwater harvesting notes and
+  11 records without water information. Missing values do not mean zero use.
+  [Digital Edge’s dated specifications](docs/SOURCES.md#data-center-layer)
+  cannot establish actual volumes or savings. Separately, the
   [VITRO Sta. Rosa expansion certificate](https://eiais.emb.gov.ph/internal/Secured/Uploads/ECC/0d0cd1da-72b8-4b47-8019-4a9688e8c3cf.pdf#page=5)
   requires drainage and a wastewater treatment facility. It establishes
   neither actual withdrawals nor compliance. See [sources](docs/SOURCES.md).

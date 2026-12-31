@@ -47,10 +47,17 @@ subset is restated here with links.
   capacity claims in 2025-2026 range from ~48-89 MW (PCIJ) through 73 MW
   operational (Cushman & Wakefield) to ~150-500 MW (DCPH industry association,
   via Philstar Feb 2026). MW figures on the map carry their source.
-- Water disclosure: exactly one operator publishes a water metric for a PH
-  facility: Digital Edge NARRA1, WUE 1.355 L/kWh annualized.
-  https://datacentremagazine.com/company-reports/digital-edge-data-centre-sustainability-front-and-centre
-  STT GDC discloses rainwater harvesting without volumes. Everyone else: nothing.
+- In this 14-site snapshot, `dc_disclosures` counts records containing WUE.
+  Only NARRA1 qualifies. The two STT GDC entries mention rainwater harvesting
+  without volumes. Eleven blank entries mean unknown water use. These are
+  snapshot counts, not an inventory of current operator disclosures.
+- The [original record source](https://datacentremagazine.com/company-reports/digital-edge-data-centre-sustainability-front-and-centre)
+  is retained for provenance. WUE expresses liters of water per kWh of IT energy.
+  Digital Edge [expected 1.355 L/kWh at optimal operating temperature](https://resources.digitaledgedc.com/news/digital-edge-announces-availability-of-its-first-data-center-in-the-philippines)
+  on December 7, 2022. Its [November 6, 2026 article](https://resources.digitaledgedc.com/blog/water-usage-effectiveness-and-ai-water-use)
+  lists a design WUE of 1.082 L/kWh. This later context does not replace the
+  snapshot value. The two specifications cannot establish actual withdrawals,
+  a measured change in water use or savings.
 
 ## Moratorium and water-stress context
 

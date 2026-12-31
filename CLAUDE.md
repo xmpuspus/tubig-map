@@ -19,7 +19,7 @@ committed GeoJSON/CSV to `data/`, Vercel deploy. No backend.
   attached to names. Every analytics surface carries the disclaimer block.
 - **The volume comparison is explicitly uncomputable for the PH.** The two
   official golf rates conflict by 1-2 orders of magnitude (NWRB-via-IBON 2010
-  vs MWSS 2023) and exactly one data center operator discloses water at all.
+  vs MWSS 2023) and one of 14 snapshot records includes WUE.
   Show both golf rates side by side, label everything, never smooth this over.
   See docs/SOURCES.md for every number and its provenance.
 - **No em-dashes and no AI jargon in committed text.** Plain words.
