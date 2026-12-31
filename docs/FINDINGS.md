@@ -39,8 +39,9 @@ usually goes wrong.
    See [the records and their limits](SOURCES.md).
 6. The volume comparison is uncomputable here. The two official golf rates
    conflict by one to two orders of magnitude (NWRB-cited 2010 vs MWSS 2023),
-   and exactly 1 of 14 tracked data center sites publishes any water metric
-   (Digital Edge NARRA1, WUE 1.355 L/kWh).
+   and the 14-site snapshot contains one WUE figure, two unquantified rainwater
+   harvesting notes and 11 unknowns. [NARRA1’s expected and design values](SOURCES.md#data-center-layer)
+   do not establish measured water use or savings.
 7. Both industries sit on the same restricted ground, though far less of each
    than this project first claimed. NWRB Resolution 001-0904 designates eight
    critical areas covering sixteen LGUs in Bulacan, Metro Manila and Cavite.

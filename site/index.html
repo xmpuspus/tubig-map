@@ -236,11 +236,18 @@ a{color:var(--pos)}
       <h3>Nobody can compute the comparison</h3>
       <p>The two official golf water figures conflict by one to two orders of magnitude: an
       NWRB estimate cited in 2010 implies roughly 2,600 m3/day for a 50-hectare course, while
-      MWSS in 2023 described 700 to 1,400 m3 per month per course. For data centers it is worse:
-      of <span data-n="dc_sites"></span> tracked sites, exactly <span data-n="dc_disclosures"></span>
-      operator has published any water metric. This map measures what can be measured and labels
-      the rest.</p>
-      <p class="src">IBON/NWRB 2010; MWSS via Philstar 2023; operator disclosures.</p>
+      MWSS in 2023 described 700 to 1,400 m3 per month per course.</p>
+      <p>In this snapshot of <span data-n="dc_sites">14</span> data centers,
+      <span data-n="dc_disclosures">1</span> record includes water usage effectiveness (WUE).
+      Two mention rainwater harvesting without volumes. The other 11 have no water
+      information recorded. Missing information does not mean zero water use.</p>
+      <p id="narra-wue">NARRA1’s WUE describes liters of water per kWh of IT energy.
+      On <a href="https://resources.digitaledgedc.com/news/digital-edge-announces-availability-of-its-first-data-center-in-the-philippines">December 7, 2022</a>,
+      Digital Edge expected 1.355 L/kWh at optimal operating temperature.
+      On <a href="https://resources.digitaledgedc.com/blog/water-usage-effectiveness-and-ai-water-use">November 6, 2026</a>,
+      it listed a design WUE of 1.082 L/kWh. These specifications come from different
+      contexts and establish neither measured water use nor savings.</p>
+      <p class="src">Golf estimates from IBON/NWRB (2010) and MWSS via Philstar (2023).</p>
     </div>
     <div class="card">
       <h3>The satellite measurement</h3>
@@ -342,8 +349,7 @@ a{color:var(--pos)}
       The May 2024 golf bulletin cannot tell us which other facilities face water
       requirements. The volume comparison remains uncomputable: the two
       official golf rates differ by two orders of magnitude and
-      <span data-n="dc_disclosures"></span> of <span data-n="dc_sites"></span> data center sites
-      publish a water metric.</p>
+      the data center snapshot lacks measured water volumes.</p>
     </div>
     <div class="card">
       <h3>What is withdrawn</h3>
@@ -532,7 +538,7 @@ async function boot() {
     <div class="stat"><b>2 withdrawn</b>
       <span>population findings affected by differences in land cover</span></div>
     <div class="stat"><b>${summary.dc_disclosures} of ${summary.dc_sites}</b>
-      <span>data center sites publish any water metric, which never needed a satellite</span></div>`;
+      <span>data center records in this snapshot include a WUE figure</span></div>`;
 
   document.querySelectorAll("[data-n]").forEach(el => {
     const v = summary[el.dataset.n];
@@ -735,11 +741,17 @@ async function boot() {
       .addTo(map);
   }
   function showDC(p, lngLat) {
+    const note = p.water_disclosure;
+    const water = p.name === "NARRA1" && note?.includes("WUE")
+      ? document.getElementById("narra-wue").innerHTML
+      : note && note !== "null"
+        ? "Snapshot: " + esc(note)
+        : "Water use unknown in this snapshot. Missing information does not mean zero.";
     popup.setLngLat(lngLat).setHTML(`
       <div class="pop-name">${p.name}</div>
       <div class="pop-row">${p.operator} &middot; ${p.city}, ${p.province}</div>
       <div class="pop-row">status: ${p.status}${num(p.mw) != null ? " &middot; " + p.mw + " MW (source-claimed)" : ""}</div>
-      <div class="pop-row">water disclosure: ${p.water_disclosure && p.water_disclosure !== "null" ? p.water_disclosure : "no site-level metric found in public sources"}</div>
+      <div class="pop-row">${water}</div>
       <div class="pop-row" style="font-size:11px;color:#6b6a64">pin precision: ${p.precision}</div>`)
       .addTo(map);
   }

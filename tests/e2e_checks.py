@@ -61,7 +61,7 @@ def main():
     wue = [p for p in dcp if p["water_disclosure"] and "WUE" in p["water_disclosure"]]
     check(
         7,
-        "exactly one DC site has a published water metric",
+        "exactly one snapshot record contains WUE",
         len(wue) == 1,
         wue[0]["name"] if wue else "none",
     )
