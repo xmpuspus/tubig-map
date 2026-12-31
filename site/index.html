@@ -71,6 +71,9 @@ h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:0 0 10px}
 #legend-keys{border:0;background:none;padding:0;margin-top:4px}
 #map-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   text-align:center;padding:24px;color:var(--ink-2);font-size:14px;z-index:6;pointer-events:none}
+#map-status.unavailable{position:static;padding:10px}
+#dc-list{font-size:14px;overflow-wrap:anywhere}
+#dc-list details{margin-top:8px;padding:10px}
 section{max-width:1080px;margin:36px auto;padding:0 20px}
 h2{font-size:22px;margin:0 0 10px}
 .sub{color:var(--ink-2);font-size:14px;margin:0 0 14px;max-width:78ch}
@@ -160,7 +163,7 @@ a{color:var(--pos)}
 
 <div id="map-wrap" style="position:relative">
   <div id="map"></div>
-  <div id="map-status">Loading map data</div>
+  <div id="map-status" role="status">Loading map data</div>
   <details class="panel" id="controls" open>
     <summary>Layers</summary>
     <label><input type="checkbox" id="tg-golf" checked> Golf courses (own greenness)</label>
@@ -696,13 +699,29 @@ async function boot() {
     ptbody.appendChild(tr);
   });
 
-  const map = new maplibregl.Map({
-    container: "map",
-    style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-    bounds: summary.bbox_moratorium,
-    fitBoundsOptions: {padding: window.innerWidth <= 640 ? 16 : 48, maxZoom: 11},
-    attributionControl: {compact: true},
-  });
+  let map;
+  try {
+    map = new maplibregl.Map({
+      container: "map",
+      style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+      bounds: summary.bbox_moratorium,
+      fitBoundsOptions: {padding: window.innerWidth <= 640 ? 16 : 48, maxZoom: 11},
+      attributionControl: {compact: true},
+    });
+  } catch {
+    // A failed WebGL constructor can leave a partial canvas behind.
+    for (const id of ["map", "controls", "legend"]) document.getElementById(id).remove();
+    const status = document.getElementById("map-status");
+    status.className = "unavailable";
+    status.textContent = "The interactive map is unavailable. You can still read the data center details below.";
+    const list = document.createElement("details");
+    list.id = "dc-list";
+    list.innerHTML = `<summary>Data centers (${dcs.features.length})</summary>` +
+      dcs.features.map(({properties: p}) =>
+        `<details><summary>${esc(p.name)}</summary>${dcDetails(p)}</details>`).join("");
+    document.getElementById("map-wrap").appendChild(list);
+    return;
+  }
   map.addControl(new maplibregl.NavigationControl(), "top-right");
   window._map = map;
 
@@ -740,19 +759,22 @@ async function boot() {
       ${p.denr_2024 && p.denr_2024 !== "null" ? '<span class="badge">DENR 2024 water directive</span>' : ""}`)
       .addTo(map);
   }
-  function showDC(p, lngLat) {
+  function dcDetails(p) {
     const note = p.water_disclosure;
     const water = p.name === "NARRA1" && note?.includes("WUE")
       ? document.getElementById("narra-wue").innerHTML
       : note && note !== "null"
         ? "Snapshot: " + esc(note)
         : "Water use unknown in this snapshot. Missing information does not mean zero.";
-    popup.setLngLat(lngLat).setHTML(`
-      <div class="pop-name">${p.name}</div>
-      <div class="pop-row">${p.operator} &middot; ${p.city}, ${p.province}</div>
-      <div class="pop-row">status: ${p.status}${num(p.mw) != null ? " &middot; " + p.mw + " MW (source-claimed)" : ""}</div>
+    return `
+      <div class="pop-row">${esc(p.operator)} &middot; ${esc(p.city)}, ${esc(p.province)}</div>
+      <div class="pop-row">status: ${esc(p.status)}${num(p.mw) != null ? " &middot; " + esc(p.mw) + " MW (source-claimed)" : ""}</div>
       <div class="pop-row">${water}</div>
-      <div class="pop-row" style="font-size:11px;color:#6b6a64">pin precision: ${p.precision}</div>`)
+      <div class="pop-row" style="font-size:11px;color:#6b6a64">pin precision: ${esc(p.precision)}</div>`;
+  }
+  function showDC(p, lngLat) {
+    popup.setLngLat(lngLat).setHTML(`
+      <div class="pop-name">${esc(p.name)}</div>${dcDetails(p)}`)
       .addTo(map);
   }
 
